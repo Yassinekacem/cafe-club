@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { categories } from "./menu";
-import MenuAction from "./MenuAction";
 
 export default function MenuCategories() {
   return (
@@ -29,11 +28,7 @@ export default function MenuCategories() {
 
             return (
               <div key={group.slug} data-reveal>
-                {group.slug === "boissons" ? (
-                  <Link href="/boissons" className="home-category">{content}</Link>
-                ) : (
-                  <MenuAction category={group.slug} className="home-category">{content}</MenuAction>
-                )}
+                <Link href={`/${group.slug}`} className="home-category">{content}</Link>
               </div>
             );
           })}
