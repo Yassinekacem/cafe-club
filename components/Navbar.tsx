@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import logo from "@/public/logo.png";
 
@@ -13,6 +14,8 @@ const links = [
 ];
 
 export default function Navbar() {
+  const isHome = usePathname() === "/";
+  const homeAnchor = isHome ? "#" : "/#";
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -24,7 +27,7 @@ export default function Navbar() {
     const desktop = window.matchMedia("(min-width: 64rem)");
     const close = () => setOpen(false);
     // Une ancre sans section correspondante ne doit pas activer son lien.
-    const sections = links
+    const sections = (isHome ? links : [])
       .map(({ id }) => document.getElementById(id))
       .filter((section) => section !== null);
     let previousProgress = -1;
@@ -53,7 +56,7 @@ export default function Navbar() {
       window.removeEventListener("resize", syncScroll);
       desktop.removeEventListener("change", close);
     };
-  }, []);
+  }, [isHome]);
 
   return (
     <header
@@ -181,7 +184,7 @@ export default function Navbar() {
           </filter>
         </svg>
         <a
-          href="#accueil"
+          href={`${homeAnchor}accueil`}
           aria-label="Café Club — Accueil"
           onClick={() => setOpen(false)}
           className="-ml-[calc(var(--club-header)*.1)] aspect-square h-[94%] shrink-0 lg:h-[98.5%]"
@@ -217,9 +220,9 @@ export default function Navbar() {
             {links.map(({ id, label }) => (
               <li key={id}>
                 <a
-                  href={`#${id}`}
+                  href={`${homeAnchor}${id}`}
                   onClick={() => setOpen(false)}
-                  aria-current={active === id ? "location" : undefined}
+                  aria-current={isHome && active === id ? "location" : undefined}
                   className="group relative block py-3 text-base font-medium whitespace-nowrap transition-colors hover:text-(--club-yellow) lg:text-[clamp(.875rem,1.12vw,1.0625rem)] lg:font-[450]"
                 >
                   {label}
@@ -228,7 +231,7 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <a className="club-button club-primary group" href="#carte" onClick={() => setOpen(false)}>
+          <a className="club-button club-primary group" href={`${homeAnchor}carte`} onClick={() => setOpen(false)}>
             Découvrir le menu
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-[1.15em] motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5">
               <path d="M5 19 19 5M6 5h13v13" />

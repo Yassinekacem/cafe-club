@@ -1,71 +1,119 @@
+html:has(.club-splash) {
+  --splash-duration: 2.1s;
+  --club-play: paused;
+  overflow: hidden;
+}
+
+html:has(.club-splash[data-opening]) {
+  animation: club-hold 1.85s forwards;
+}
+
+@container style(--club-play: paused) {
+  .club-hero :is(.club-reveal, .club-front, .club-bean) {
+    animation-play-state: paused;
+  }
+}
+
 .club-splash {
-  display: none;
+  --mark-size: min(76vw, 56svh, clamp(20rem, 32vw, 26.25rem));
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #092fa7, #001f97 48%, #041e73);
+  color: white;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  animation: club-unveil var(--splash-duration) ease-in-out paused forwards;
+}
+
+.club-splash[data-opening] {
+  cursor: default;
+  animation-play-state: running;
+}
+
+.club-mark {
+  position: relative;
+  width: var(--mark-size);
+}
+
+.club-mark img {
+  width: 100%;
+  height: auto;
+  filter: url(#splash-ink);
+}
+
+.club-mark svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.club-invitation {
+  position: absolute;
+  top: calc(50% + var(--mark-size) * .5 + clamp(.5rem, 2svh, 1.25rem));
+  padding-inline: 1rem;
+  font-size: clamp(.925rem, 3.9vw, 1.15rem);
+  font-weight: 550;
+  line-height: 1.4;
+  text-wrap: balance;
+  transition: opacity .32s ease-out;
+}
+
+.club-splash[data-opening] .club-invitation {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.club-splash) {
-    --splash-duration: 2.1s;
-    animation: club-lock var(--splash-duration), club-hold 1.85s;
+  .club-invitation {
+    animation: club-invitation-pulse 2.4s ease-in-out infinite;
   }
 
-  /* Pause the existing stagger so its individual delays survive the opening. */
-  @container style(--club-play: paused) {
-    .club-hero :is(.club-reveal, .club-front, .club-bean) {
-      animation-play-state: paused;
-    }
+  .club-splash[data-opening] .club-invitation {
+    animation-play-state: paused;
   }
 
-  .club-splash {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: grid;
-    place-items: center;
-    visibility: hidden;
-    background: radial-gradient(ellipse at center, #092fa7, #001f97 48%, #041e73);
-    animation: club-unveil var(--splash-duration) ease-in-out;
-  }
-
-  .club-mark {
-    position: relative;
-    width: min(76vw, 56svh, clamp(20rem, 32vw, 26.25rem));
-    animation: club-mark var(--splash-duration) ease-in-out;
-  }
-
-  .club-mark img {
-    width: 100%;
-    height: auto;
-    filter: url(#splash-ink);
-  }
-
-  .club-mark svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    overflow: visible;
+  .club-splash[data-opening] .club-mark {
+    animation: club-mark var(--splash-duration) ease-in-out both;
   }
 
   .club-steam path {
     stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .club-splash[data-opening] .club-steam path {
     animation: club-steam 1.15s .45s ease-in-out both;
   }
 
-  .club-steam path:nth-child(2) { animation-delay: .32s; }
-  .club-steam path:nth-child(3) { animation-delay: .54s; }
+  .club-splash[data-opening] .club-steam path:nth-child(2) { animation-delay: .32s; }
+  .club-splash[data-opening] .club-steam path:nth-child(3) { animation-delay: .54s; }
 
-  .club-mark circle {
+  .club-mark circle { opacity: 0; }
+  .club-splash[data-opening] .club-mark circle {
     transform-origin: 341px 255px;
     animation: club-ripple .74s .75s ease-out both;
   }
 }
 
-/* The lock and overlay expire even if hydration fails. */
-@keyframes club-lock {
-  from, to { overflow: hidden; }
+@media (scripting: none) {
+  .club-splash { display: none; }
+  html:has(.club-splash) { overflow: auto; --club-play: running; }
+}
+
+@keyframes club-invitation-pulse {
+  0%, 100% { color: white; }
+  50% { color: rgb(255 255 255 / 68%); }
 }
 
 @keyframes club-hold {
-  from, to { --club-play: paused; }
+  0%, 99% { --club-play: paused; }
+  100% { --club-play: running; }
 }
 
 @keyframes club-unveil {
@@ -74,7 +122,7 @@
 }
 
 @keyframes club-mark {
-  0% { opacity: 0; transform: scale(.91); }
+  0% { opacity: 1; transform: scale(.96); }
   28%, 66% { opacity: 1; transform: scale(1); }
   87%, 100% { opacity: 0; transform: scale(1.035); }
 }
