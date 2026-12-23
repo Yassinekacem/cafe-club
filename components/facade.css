@@ -1,0 +1,148 @@
+.club-dust,
+.club-light,
+.club-reflection {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.club-light {
+  position: absolute;
+  inset: -3% 54% 76% 5%;
+  background: radial-gradient(ellipse, #ffda6770, transparent 68%);
+}
+
+.club-reflection {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask: var(--silhouette, linear-gradient(transparent, transparent)) center / 100% 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .club-hero[data-motion] {
+    --play: paused;
+    --rise: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .club-hero[data-playing] { --play: running; }
+
+  [data-motion] .club-front::before {
+    translate: 0 calc(var(--depth, 0) * 19px);
+    animation:
+      club-glow .4s ease-out backwards var(--play),
+      club-breathe 7s .4s ease-in-out infinite var(--play);
+  }
+
+  [data-motion] .club-building {
+    translate: 0 calc(var(--depth, 0) * clamp(9px, 2.6vw, 14px));
+    transform-origin: center bottom;
+    animation: club-arrive .85s .15s var(--rise) backwards var(--play);
+  }
+
+  [data-motion] .club-bean {
+    translate: 0 calc(var(--depth, 0) * -16px);
+    animation: club-drift ease-in-out infinite var(--play);
+  }
+
+  [data-motion] .club-bean:nth-child(even) {
+    translate: 0 calc(var(--depth, 0) * 6px);
+    animation-direction: reverse;
+  }
+
+  @supports (mask-image: linear-gradient(white, transparent)) {
+    [data-motion] .club-reflection { opacity: 1; }
+    [data-motion] .club-reflection::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 35%, #fff3ce0a 45%, #fffbe32b 50%, transparent 63%);
+      transform: translateX(-110%);
+      animation:
+        club-sweep .6s .8s ease-in-out var(--play),
+        club-pass 13.2s 13s linear infinite var(--play);
+    }
+  }
+
+  [data-motion] .club-light:not(.club-touch) {
+    animation: club-light .6s .8s ease-in-out var(--play);
+  }
+
+  .club-rays g {
+    --offset: 0s;
+  }
+  .club-rays :is(g, path) {
+    transform-box: fill-box;
+    transform-origin: left bottom;
+  }
+
+  .club-rays g:nth-child(2) { --offset: .12s; }
+  .club-rays g:nth-child(3) { --offset: .24s; }
+
+  [data-motion] .club-rays path {
+    animation:
+      club-ray .36s calc(.8s + var(--offset)) var(--rise) backwards var(--play),
+      club-pulse 9s calc(5s + var(--offset)) ease-in-out infinite var(--play);
+  }
+
+  [data-motion] [data-lit] .club-touch { animation: club-flash .8s ease-out; }
+  [data-motion] [data-lit] .club-rays g:not(.club-dust) {
+    animation: club-spark .4s var(--offset) ease-in-out;
+  }
+  [data-motion] [data-lit] .club-rays .club-dust {
+    transform-box: view-box;
+    transform-origin: -90px 52px;
+    animation: club-dust .8s ease-out;
+  }
+}
+
+@keyframes club-glow {
+  from { opacity: 0; transform: scale(.94); }
+}
+
+@keyframes club-breathe {
+  50% { opacity: .83; transform: scale(1.035); }
+}
+
+@keyframes club-arrive {
+  from { opacity: 0; transform: translateY(34px) scale(.95); }
+}
+
+@keyframes club-drift {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+@keyframes club-sweep {
+  to { transform: translateX(110%); }
+}
+
+@keyframes club-pass {
+  9.09%, 100% { transform: translateX(110%); }
+}
+
+@keyframes club-light {
+  50% { opacity: .65; }
+}
+
+@keyframes club-ray {
+  from { opacity: 0; transform: scale(.5); }
+}
+
+@keyframes club-pulse {
+  3% { opacity: .77; transform: scale(1.1); }
+  7%, 100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes club-flash {
+  30% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes club-spark {
+  50% { opacity: .8; transform: scale(1.22); }
+}
+
+@keyframes club-dust {
+  from { transform: scale(.65); }
+  25% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-24px) scale(1.4); }
+}

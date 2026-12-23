@@ -1,0 +1,91 @@
+.club-splash {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.club-splash) {
+    --splash-duration: 2.1s;
+    animation: club-lock var(--splash-duration), club-hold 1.85s;
+  }
+
+  /* Pause the existing stagger so its individual delays survive the opening. */
+  @container style(--club-play: paused) {
+    .club-hero :is(.club-reveal, .club-front, .club-bean) {
+      animation-play-state: paused;
+    }
+  }
+
+  .club-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    visibility: hidden;
+    background: radial-gradient(ellipse at center, #092fa7, #001f97 48%, #041e73);
+    animation: club-unveil var(--splash-duration) ease-in-out;
+  }
+
+  .club-mark {
+    position: relative;
+    width: min(76vw, 56svh, clamp(20rem, 32vw, 26.25rem));
+    animation: club-mark var(--splash-duration) ease-in-out;
+  }
+
+  .club-mark img {
+    width: 100%;
+    height: auto;
+    filter: url(#splash-ink);
+  }
+
+  .club-mark svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .club-steam path {
+    stroke-dasharray: 1;
+    animation: club-steam 1.15s .45s ease-in-out both;
+  }
+
+  .club-steam path:nth-child(2) { animation-delay: .32s; }
+  .club-steam path:nth-child(3) { animation-delay: .54s; }
+
+  .club-mark circle {
+    transform-origin: 341px 255px;
+    animation: club-ripple .74s .75s ease-out both;
+  }
+}
+
+/* The lock and overlay expire even if hydration fails. */
+@keyframes club-lock {
+  from, to { overflow: hidden; }
+}
+
+@keyframes club-hold {
+  from, to { --club-play: paused; }
+}
+
+@keyframes club-unveil {
+  0%, 78% { visibility: visible; opacity: 1; }
+  100% { visibility: visible; opacity: 0; }
+}
+
+@keyframes club-mark {
+  0% { opacity: 0; transform: scale(.91); }
+  28%, 66% { opacity: 1; transform: scale(1); }
+  87%, 100% { opacity: 0; transform: scale(1.035); }
+}
+
+@keyframes club-steam {
+  0% { opacity: 0; stroke-dashoffset: 1; }
+  45% { opacity: .85; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: -1; transform: translateY(-14px); }
+}
+
+@keyframes club-ripple {
+  from { opacity: .9; }
+  to { opacity: 0; transform: scale(1.94); stroke-width: .5; }
+}
