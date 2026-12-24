@@ -57,7 +57,7 @@ export default function CafeClubEffect() {
   }
 
   return (
-    <section className="home-section cafe-effect" aria-labelledby="effect-title">
+    <section id="effet-cafe-club" className="home-section cafe-effect" aria-labelledby="effect-title">
       <div className="club-shell grid items-center justify-items-center gap-8 md:grid-cols-2 md:gap-12">
         <div className="text-center md:text-left" data-reveal>
           <svg aria-hidden="true" viewBox="0 0 96 88" className="mx-auto mb-5 w-12 text-(--club-yellow) md:mx-0">

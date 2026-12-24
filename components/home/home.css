@@ -222,6 +222,7 @@
 .home-section.cafe-effect {
   color: #fff;
   background: radial-gradient(ellipse at 82% 40%, #082b91, #032454 76%);
+  box-shadow: inset 0 3px var(--club-yellow);
 }
 .effect-frame {
   position: relative;
