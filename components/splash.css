@@ -36,9 +36,16 @@ html:has(.club-splash[data-opening]) {
   animation-play-state: running;
 }
 
+.club-splash-content {
+  display: grid;
+  justify-items: center;
+  gap: clamp(.5rem, 2svh, 1.25rem);
+}
+
 .club-mark {
   position: relative;
   width: var(--mark-size);
+  margin-block-end: calc(var(--mark-size) * -.045);
 }
 
 .club-mark img {
@@ -54,15 +61,37 @@ html:has(.club-splash[data-opening]) {
   overflow: visible;
 }
 
+.club-steam path {
+  opacity: 0;
+}
+
 .club-invitation {
-  position: absolute;
-  top: calc(50% + var(--mark-size) * .5 + clamp(.5rem, 2svh, 1.25rem));
+  display: grid;
+  justify-items: center;
+  gap: clamp(.5rem, 1.4svh, .75rem);
   padding-inline: 1rem;
-  font-size: clamp(.925rem, 3.9vw, 1.15rem);
-  font-weight: 550;
+  color: rgb(255 255 255 / 84%);
+  font-size: clamp(.875rem, 3.6vw, 1rem);
+  font-weight: 500;
+  letter-spacing: .055em;
   line-height: 1.4;
-  text-wrap: balance;
   transition: opacity .32s ease-out;
+}
+
+.club-touch {
+  overflow: visible;
+}
+
+.club-touch-hand,
+.club-touch-ripple {
+  transform-origin: 17.5px 7px;
+}
+
+.club-touch-ripple {
+  opacity: 0;
+  stroke: #ffd600;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
 }
 
 .club-splash[data-opening] .club-invitation {
@@ -70,12 +99,24 @@ html:has(.club-splash[data-opening]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .club-invitation {
-    animation: club-invitation-pulse 2.4s ease-in-out infinite;
+  .club-splash:not([data-opening]) .club-touch-hand {
+    animation: club-touch-gesture 2.5s ease-in-out infinite;
+  }
+
+  .club-splash:not([data-opening]) .club-touch-ripple {
+    animation: club-touch-waves 2.5s ease-out infinite;
+  }
+
+  .club-splash:not([data-opening]) .club-touch-ripple:nth-of-type(2) {
+    animation-delay: .14s;
   }
 
   .club-splash[data-opening] .club-invitation {
-    animation-play-state: paused;
+    transition-delay: .28s;
+  }
+
+  .club-splash[data-opening] .club-touch-ripple:first-of-type {
+    animation: club-touch-confirm .56s ease-out;
   }
 
   .club-splash[data-opening] .club-mark {
@@ -93,12 +134,6 @@ html:has(.club-splash[data-opening]) {
 
   .club-splash[data-opening] .club-steam path:nth-child(2) { animation-delay: .32s; }
   .club-splash[data-opening] .club-steam path:nth-child(3) { animation-delay: .54s; }
-
-  .club-mark circle { opacity: 0; }
-  .club-splash[data-opening] .club-mark circle {
-    transform-origin: 341px 255px;
-    animation: club-ripple .74s .75s ease-out both;
-  }
 }
 
 @media (scripting: none) {
@@ -106,9 +141,21 @@ html:has(.club-splash[data-opening]) {
   html:has(.club-splash) { overflow: auto; --club-play: running; }
 }
 
-@keyframes club-invitation-pulse {
-  0%, 100% { color: white; }
-  50% { color: rgb(255 255 255 / 68%); }
+@keyframes club-touch-gesture {
+  0%, 60%, 100% { transform: none; }
+  19% { transform: translate(-.6px, 2px) scale(1.065); }
+  25%, 29% { transform: scale(.96); }
+}
+
+@keyframes club-touch-waves {
+  0%, 24% { opacity: 0; transform: scale(.4); }
+  28% { opacity: .66; transform: scale(.58); }
+  60%, 100% { opacity: 0; transform: scale(1.95); }
+}
+
+@keyframes club-touch-confirm {
+  from { opacity: .7; transform: scale(.5); }
+  to { opacity: 0; transform: scale(2.15); }
 }
 
 @keyframes club-hold {
@@ -131,9 +178,4 @@ html:has(.club-splash[data-opening]) {
   0% { opacity: 0; stroke-dashoffset: 1; }
   45% { opacity: .85; stroke-dashoffset: 0; }
   100% { opacity: 0; stroke-dashoffset: -1; transform: translateY(-14px); }
-}
-
-@keyframes club-ripple {
-  from { opacity: .9; }
-  to { opacity: 0; transform: scale(1.94); stroke-width: .5; }
 }

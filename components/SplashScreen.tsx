@@ -97,36 +97,61 @@ export default function SplashScreen() {
       onClick={openMenu}
     >
       <audio ref={audioRef} src="/sounds/mmm.mp3" preload="auto" hidden />
-      <span className="club-mark">
-        <Image
-          src={logo}
-          alt="Café Club"
-          loading="eager"
-          fetchPriority="high"
-          sizes="(max-width: 540px) 76vw, 420px"
-        />
-        <svg
-          viewBox="0 0 420 420"
-          fill="none"
-          stroke="white"
-          strokeLinecap="round"
-          strokeWidth="3"
-        >
-          <defs>
-            {/* Remove the opaque blue backing while retaining the white and gold ink. */}
-            <filter id="splash-ink" colorInterpolationFilters="sRGB">
-              <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.15 0 0 0 -0.06" />
-            </filter>
-          </defs>
-          <g className="club-steam">
-            <path pathLength="1" d="M188 40 C202 24 172 16 188 -5" />
-            <path pathLength="1" d="M210 40 C229 18 190 8 211 -22" />
-            <path pathLength="1" d="M232 40 C246 23 217 13 233 -8" />
-          </g>
-          <circle cx="341" cy="255" r="10" stroke="var(--club-yellow, #ffd600)" />
-        </svg>
+      <span className="club-splash-content">
+        <span className="club-mark">
+          <Image
+            src={logo}
+            alt="Café Club"
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 540px) 76vw, 420px"
+          />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 420 420"
+            fill="none"
+            stroke="white"
+            strokeLinecap="round"
+            strokeWidth="3"
+          >
+            <defs>
+              {/* Remove the opaque blue backing while retaining the white and gold ink. */}
+              <filter id="splash-ink" colorInterpolationFilters="sRGB">
+                <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.15 0 0 0 -0.06" />
+              </filter>
+            </defs>
+            <g className="club-steam">
+              <path pathLength="1" d="M188 40 C202 24 172 16 188 -5" />
+              <path pathLength="1" d="M210 40 C229 18 190 8 211 -22" />
+              <path pathLength="1" d="M232 40 C246 23 217 13 233 -8" />
+            </g>
+          </svg>
+        </span>
+        <span className="club-invitation">
+          <svg
+            className="club-touch"
+            aria-hidden="true"
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+          >
+            <circle className="club-touch-ripple" cx="17.5" cy="7" r="7" />
+            <circle className="club-touch-ripple" cx="17.5" cy="7" r="7" />
+            <g className="club-touch-hand">
+              <path
+                d="M14.5 23V10a3 3 0 0 1 6 0v8.5a2.65 2.65 0 0 1 5 1v.75a2.5 2.5 0 0 1 4.65 1.25v.6a2.35 2.35 0 0 1 4.35 1.25v2.9c0 4.2-1.55 7-3.9 9.75H19.2c-1.8 0-3.4-.8-4.5-2.2L8 25.1a2.8 2.8 0 0 1 4.1-3.8l2.4 2.15"
+                stroke="white"
+                strokeWidth="1.35"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="17.5" cy="7" r="1.5" fill="#FFD600" />
+            </g>
+          </svg>
+          <span>Touchez pour entrer</span>
+        </span>
       </span>
-      <span className="club-invitation">Touchez pour découvrir notre menu</span>
     </button>
   );
 }
