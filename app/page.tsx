@@ -3,6 +3,7 @@ import Facade from "@/components/Facade";
 import MenuCategories from "@/components/home/MenuCategories";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 import CafeExperience from "@/components/home/CafeExperience";
+import CafeClubEffect from "@/components/home/CafeClubEffect";
 import Location from "@/components/home/Location";
 import HomeReveal from "@/components/home/HomeReveal";
 import "@/components/home/home.css";
@@ -187,6 +188,7 @@ export default function Home() {
       <MenuCategories />
       <FeaturedProducts />
       <CafeExperience />
+      <CafeClubEffect />
       <Location />
       <HomeReveal />
     </main>
